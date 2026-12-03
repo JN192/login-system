@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Log in</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+  <style>
+    :root {
+      --bg: #e8edea;
+      --card: #fbfcfb;
+      --ink: #13302a;
+      --muted: #5b6f69;
+      --line: #c3cfca;
+      --accent: #13302a;
+      --on-accent: #fbfcfb;
+      --ok: #1d7a4d;
+      --err: #b3261e;
+      --focus: #d98e04;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0f1a17;
+        --card: #17251f;
+        --ink: #e6efeb;
+        --muted: #9fb3ac;
+        --line: #2d4339;
+        --accent: #e6efeb;
+        --on-accent: #0f1a17;
+        --ok: #5fcf97;
+        --err: #ff8a80;
+        --focus: #f0b44a;
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0f1a17;
+      --card: #17251f;
+      --ink: #e6efeb;
+      --muted: #9fb3ac;
+      --line: #2d4339;
+      --accent: #e6efeb;
+      --on-accent: #0f1a17;
+      --ok: #5fcf97;
+      --err: #ff8a80;
+      --focus: #f0b44a;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    main {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 32px 28px;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+
+    .tabs button {
+      flex: 1;
+      background: none;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      padding: 10px 0;
+      font: inherit;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tabs button[aria-selected="true"] {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin: 16px 0 6px;
+    }
+
+    input {
+      width: 100%;
+      font: inherit;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px 12px;
+    }
+
+    .pw {
+      position: relative;
+    }
+
+    .pw input {
+      padding-right: 70px;
+    }
+
+    .pw button {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: 0;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 6px 8px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    input:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .reqs {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .reqs li {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 2px 0;
+    }
+
+    .reqs li.is-met {
+      color: var(--ok);
+    }
+
+    .requirement-indicator {
+      width: 1.2em;
+      text-align: center;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .submit {
+      width: 100%;
+      margin-top: 24px;
+      padding: 12px;
+      font: inherit;
+      font-weight: 600;
+      background: var(--accent);
+      color: var(--on-accent);
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .msg {
+      min-height: 1.5em;
+      margin: 14px 0 0;
+      font-size: 0.95rem;
+    }
+
+    .msg.err {
+      color: var(--err);
+    }
+
+    .msg.ok {
+      color: var(--ok);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="title">Welcome back</h1>
+    <p class="sub" id="sub">Log in to continue.</p>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-login" aria-selected="true" aria-controls="login-form">Log in</button>
+      <button role="tab" id="tab-signup" aria-selected="false" aria-controls="signup-form">Create account</button>
+    </div>
+
+    <form id="login-form" novalidate>
+      <label for="login-email">Email</label>
+      <input id="login-email" type="email" autocomplete="email" required>
+
+      <label for="login-password">Password</label>
+      <div class="pw">
+        <input id="login-password" type="password" autocomplete="current-password" required>
+        <button type="button" data-password-toggle data-password-label="password"
+                aria-controls="login-password" aria-label="Show password" aria-pressed="false">Show</button>
+      </div>
+
+      <button class="submit" type="submit">Log in</button>
+    </form>
+
+    <form id="signup-form" novalidate hidden>
+      <label for="signup-name">Name</label>
+      <input id="signup-name" type="text" autocomplete="name" required>
+
+      <label for="signup-email">Email</label>
+      <input id="signup-email" type="email" autocomplete="email" required>
+
+      <label for="signup-password">Password</label>
+      <div class="pw">
+        <input id="signup-password" type="password" autocomplete="new-password" required
+               aria-describedby="password-requirements">
+        <button type="button" data-password-toggle data-password-label="password"
+                aria-controls="signup-password" aria-label="Show password" aria-pressed="false">Show</button>
+      </div>
+
+      <ul class="reqs" id="password-requirements" data-password-requirements aria-controls="signup-password">
+        <li data-password-rule="length">
+          <span class="requirement-indicator" aria-hidden="true">○</span>9–128 characters
+          <span class="sr-only" data-requirement-status>Not met</span>
+        </li>
+        <li data-password-rule="uppercase">
+          <span class="requirement-indicator" aria-hidden="true">○</span>One uppercase letter
+          <span class="sr-only" data-requirement-status>Not met</span>
+        </li>
+        <li data-password-rule="lowercase">
+          <span class="requirement-indicator" aria-hidden="true">○</span>One lowercase letter
+          <span class="sr-only" data-requirement-status>Not met</span>
+        </li>
+        <li data-password-rule="number">
+          <span class="requirement-indicator" aria-hidden="true">○</span>One number
+          <span class="sr-only" data-requirement-status>Not met</span>
+        </li>
+        <li data-password-rule="symbol">
+          <span class="requirement-indicator" aria-hidden="true">○</span>One symbol
+          <span class="sr-only" data-requirement-status>Not met</span>
+        </li>
+      </ul>
+      <p class="sr-only" id="password-requirement-status" aria-live="polite"></p>
+
+      <label for="signup-confirm">Confirm password</label>
+      <div class="pw">
+        <input id="signup-confirm" type="password" autocomplete="new-password" required>
+        <button type="button" data-password-toggle data-password-label="confirmation"
+                aria-controls="signup-confirm" aria-label="Show confirmation" aria-pressed="false">Show</button>
+      </div>
+
+      <button class="submit" type="submit">Create account</button>
+    </form>
+
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const accounts = {};
+    const $ = (id) => document.getElementById(id);
+    const msg = $("msg");
+
+    const say = (text, type) => {
+      msg.textContent = text;
+      msg.className = "msg " + (type || "");
+    };
+
+    function showTab(which) {
+      const login = which === "login";
+      $("login-form").hidden = !login;
+      $("signup-form").hidden = login;
+      $("tab-login").setAttribute("aria-selected", String(login));
+      $("tab-signup").setAttribute("aria-selected", String(!login));
+      $("title").textContent = login ? "Welcome back" : "Create your account";
+      $("sub").textContent = login ? "Log in to continue." : "It takes less than a minute.";
+      say("");
+    }
+
+    $("tab-login").addEventListener("click", () => showTab("login"));
+    $("tab-signup").addEventListener("click", () => showTab("signup"));
+
+    document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+      const input = $(button.getAttribute("aria-controls"));
+
+      button.addEventListener("click", () => {
+        const isVisible = input.type === "password";
+        input.type = isVisible ? "text" : "password";
+        button.textContent = isVisible ? "Hide" : "Show";
+        button.setAttribute(
+          "aria-label",
+          `${isVisible ? "Hide" : "Show"} ${button.dataset.passwordLabel}`
+        );
+        button.setAttribute("aria-pressed", String(isVisible));
+      });
+    });
+
+    const rulesOk = {};
+
+    document.querySelectorAll("[data-password-requirements]").forEach((list) => {
+      const input = $(list.getAttribute("aria-controls"));
+      const summary = $("password-requirement-status");
+      const requirements = Array.from(list.querySelectorAll("[data-password-rule]"));
+      let previousSummary = "";
+
+      const update = (announce) => {
+        const value = input.value;
+        const count = Array.from(value).length;
+
+        const states = {
+          length: count >= 9 && count <= 128,
+          uppercase: /[A-Z]/.test(value),
+          lowercase: /[a-z]/.test(value),
+          number: /[0-9]/.test(value),
+          symbol: /(?:_|[^\w\s])/.test(value),
+        };
+
+        let met = 0;
+
+        requirements.forEach((r) => {
+          const ok = states[r.dataset.passwordRule];
+          r.classList.toggle("is-met", ok);
+          r.querySelector(".requirement-indicator").textContent = ok ? "✓" : "○";
+          r.querySelector("[data-requirement-status]").textContent = ok ? "Met" : "Not met";
+          if (ok) met += 1;
+        });
+
+        rulesOk.all = met === requirements.length;
+
+        if (announce) {
+          const message = rulesOk.all
+            ? "All password requirements met."
+            : `${met} of ${requirements.length} password requirements met.`;
+
+          if (message !== previousSummary) {
+            summary.textContent = message;
+            previousSummary = message;
+          }
+        }
+      };
+
+      update(false);
+      input.addEventListener("input", () => update(true));
+    });
+
+    const validEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+
+    $("signup-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = $("signup-name").value.trim();
+      const email = $("signup-email").value.trim().toLowerCase();
+      const pw = $("signup-password").value;
+
+      if (!name) return say("Enter your name.", "err");
+      if (!validEmail(email)) return say("Enter a valid email address.", "err");
+      if (!rulesOk.all) return say("Your password doesn’t meet all the requirements yet.", "err");
+      if (pw !== $("signup-confirm").value) return say("The passwords don’t match.", "err");
+      if (accounts[email]) return say("An account with this email already exists. Log in instead.", "err");
+
+      accounts[email] = { name, pw };
+      e.target.reset();
+      $("signup-password").dispatchEvent(new Event("input"));
+      showTab("login");
+      $("login-email").value = email;
+      say("Account created. Log in to continue.", "ok");
+    });
+
+    $("login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const email = $("login-email").value.trim().toLowerCase();
+      const pw = $("login-password").value;
+
+      if (!validEmail(email) || !pw) return say("Enter your email and password.", "err");
+
+      const acct = accounts[email];
+      if (!acct || acct.pw !== pw) return say("Email or password is incorrect.", "err");
+
+      say(`Logged in. Welcome, ${acct.name}!`, "ok");
+    });
+  </script>
+</body>
+</html>
